@@ -55,7 +55,7 @@ export type PublicShellProps = {
 };
 
 export function PublicHeader({
-  brandName = "Thryeve",
+  brandName = "Thryeve OS",
   brandTagline = "Dream · Build · Grow · Repay",
   isSignedIn = false,
 }: Pick<PublicShellProps, "brandName" | "brandTagline" | "isSignedIn">) {
@@ -200,10 +200,11 @@ export function PublicHeader({
 }
 
 export function PublicFooter({
-  brandName = "Thryeve",
+  brandName = "Thryeve OS",
   footerTagline = "Local Businesses | Stronger Communities | A Better Tomorrow",
   footerScriptNote = "Your idea. Our platform. Real growth.",
 }: Pick<PublicShellProps, "brandName" | "footerTagline" | "footerScriptNote">) {
+  const osBrand = /\bos$/i.test(brandName.trim()) ? brandName.trim() : `${brandName.trim()} OS`;
   return (
     <footer className="border-t border-white/10 bg-[#0d1839] text-slate-300">
       {/* Top Signature Navy Banner (Matches Reference Mockup) */}
@@ -227,7 +228,7 @@ export function PublicFooter({
       {/* Structured Multi-Column Website Footer */}
       <div className="mx-auto grid max-w-[1440px] gap-8 px-4 py-10 sm:grid-cols-2 sm:px-6 lg:grid-cols-12 lg:px-8">
         <div className="lg:col-span-4">
-          <p className="font-display text-sm font-bold text-white">About {brandName} OS</p>
+          <p className="font-display text-sm font-bold text-white">About {osBrand}</p>
           <p className="mt-2.5 max-w-sm text-xs leading-relaxed text-slate-300/85">
             An evidence-first Business Operating System helping founders and MSMEs discover ideas with real Google Trends &amp; AI, validate demand before investing, prepare loan DPRs, launch faster, and repay loans ahead of schedule.
           </p>
@@ -284,7 +285,7 @@ export function PublicFooter({
       {/* Bottom Copyright Strip */}
       <div className="border-t border-white/10 bg-[#0a132e]">
         <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-2 px-4 pb-20 pt-3.5 text-center text-[11px] text-slate-400 sm:flex-row sm:px-6 sm:pb-4 sm:text-left lg:px-8">
-          <p>© {new Date().getFullYear()} {brandName} OS. All rights reserved. Planning and analytics tools do not constitute regulated financial or legal advice.</p>
+          <p>© {new Date().getFullYear()} {osBrand}. All rights reserved. Planning and analytics tools do not constitute regulated financial or legal advice.</p>
           <div className="flex items-center gap-4">
             <Link href="/privacy" className="hover:text-white">Privacy</Link>
             <Link href="/terms" className="hover:text-white">Terms</Link>
