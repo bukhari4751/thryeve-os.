@@ -1,0 +1,27 @@
+import type { Metadata } from "next";
+import { Caveat, Inter, Plus_Jakarta_Sans, Noto_Sans_Devanagari } from "next/font/google";
+import "./globals.css";
+
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
+const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"] });
+const caveat = Caveat({ variable: "--font-caveat", subsets: ["latin"], weight: ["500", "600", "700"] });
+const devanagari = Noto_Sans_Devanagari({ variable: "--font-devanagari", subsets: ["devanagari"], weight: ["400", "500", "600", "700"] });
+
+export const metadata: Metadata = {
+  title: { default: "Thryeve — From Idea to a Profitable, Loan-Free Business", template: "%s · Thryeve OS" },
+  description:
+    "Thryeve is your complete business launch and growth platform — from discovery and demand validation to loan support, launch, growth, and faster loan repayment.",
+};
+
+const themeScript = `try{var t=localStorage.getItem('thryeve-theme');if(t==='dark'){document.documentElement.dataset.theme='dark'}}catch(e){}`;
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${jakarta.variable} ${caveat.variable} ${devanagari.variable} h-full antialiased`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="min-h-full">{children}</body>
+    </html>
+  );
+}

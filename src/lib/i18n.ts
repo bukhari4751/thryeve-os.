@@ -1,0 +1,66 @@
+export type Locale = "en" | "hi";
+
+const dict = {
+  en: {
+    "nav.overview": "Overview",
+    "nav.discover": "Discover & Plan",
+    "nav.market": "Market Intelligence",
+    "nav.validate": "Validation Lab",
+    "nav.funding": "Loan Support",
+    "nav.schemes": "Govt Schemes & Subsidies",
+    "nav.services": "Service Provide",
+    "nav.launch": "Prepare & Launch",
+    "nav.leads": "Lead Intelligence",
+    "nav.clients": "Lead-to-Launch",
+    "nav.toolkit": "Founder Toolkit & Billing",
+    "nav.content": "Content Studio",
+    "nav.repay": "Repay Loan Faster",
+    "nav.ai": "AI Co-Pilot",
+    "nav.admin": "Platform Admin",
+    "nav.documents": "Documents",
+    "nav.settings": "Settings",
+    "group.journey": "Business journey",
+    "group.growth": "Growth engine",
+    "group.workspace": "Workspace",
+    "common.search": "Search…",
+    "common.signout": "Sign out",
+    "common.notifications": "Notifications",
+    "common.noNotifications": "You're all caught up",
+    "common.markAllRead": "Mark all read",
+    "common.allBusinesses": "All businesses",
+  },
+  hi: {
+    "nav.overview": "अवलोकन",
+    "nav.discover": "खोजें और योजना बनाएं",
+    "nav.market": "बाज़ार जानकारी",
+    "nav.validate": "आइडिया जाँच लैब",
+    "nav.funding": "लोन सहायता",
+    "nav.schemes": "सरकारी योजनाएं व सब्सिडी",
+    "nav.services": "सेवा प्रदाता (GST/PAN/Reg)",
+    "nav.launch": "तैयारी और लॉन्च",
+    "nav.leads": "लीड इंटेलिजेंस",
+    "nav.clients": "लीड-से-लॉन्च",
+    "nav.toolkit": "बिज़नेस टूलकिट व बिलिंग",
+    "nav.content": "कंटेंट स्टूडियो",
+    "nav.repay": "लोन जल्दी चुकाएं",
+    "nav.ai": "AI सह-पायलट",
+    "nav.admin": "प्लेटफ़ॉर्म एडमिन",
+    "nav.documents": "दस्तावेज़",
+    "nav.settings": "सेटिंग्स",
+    "group.journey": "बिज़नेस यात्रा",
+    "group.growth": "ग्रोथ इंजन",
+    "group.workspace": "वर्कस्पेस",
+    "common.search": "खोजें…",
+    "common.signout": "साइन आउट",
+    "common.notifications": "सूचनाएं",
+    "common.noNotifications": "कोई नई सूचना नहीं",
+    "common.markAllRead": "सभी पढ़ा हुआ करें",
+    "common.allBusinesses": "सभी व्यवसाय",
+  },
+} as const;
+
+export type TKey = keyof (typeof dict)["en"];
+
+export function translate(locale: Locale, key: TKey): string {
+  return (dict[locale] as Record<string, string>)[key] ?? dict.en[key] ?? key;
+}
