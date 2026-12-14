@@ -82,7 +82,7 @@ export function PublicHeader({
           </div>
         </Link>
 
-        <nav className="hidden items-center gap-6 lg:flex">
+        <nav className="hidden items-center gap-3.5 lg:flex xl:gap-6">
           {PRIMARY_LINKS.map((l) => {
             const active = pathname === l.href;
             return (
@@ -90,7 +90,7 @@ export function PublicHeader({
                 key={l.href}
                 href={l.href}
                 className={cn(
-                  "relative py-2 text-[14px] font-medium transition",
+                  "relative whitespace-nowrap py-2 text-[13px] font-medium transition xl:text-[14px]",
                   active ? "text-white" : "text-slate-300 hover:text-white",
                 )}
               >
@@ -101,7 +101,7 @@ export function PublicHeader({
           })}
         </nav>
 
-        <div className="hidden items-center gap-2.5 lg:flex">
+        <div className="hidden shrink-0 items-center gap-2 lg:flex xl:gap-2.5">
           <button
             onClick={toggleTheme}
             className="grid size-9 place-items-center rounded-full border border-white/15 bg-white/5 text-slate-200 transition hover:bg-white/12 hover:text-white"
@@ -112,7 +112,7 @@ export function PublicHeader({
           {isSignedIn ? (
             <Link
               href="/app"
-              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#0ea5a0] to-[#10b981] px-5 py-2 text-sm font-semibold text-white shadow-lg shadow-teal-600/25 transition hover:brightness-110"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-[#0ea5a0] to-[#10b981] px-4 py-2 text-xs font-semibold text-white shadow-lg shadow-teal-600/25 transition hover:brightness-110 xl:px-5 xl:text-sm"
             >
               Open Workspace <ArrowRight className="size-4" />
             </Link>
@@ -120,13 +120,13 @@ export function PublicHeader({
             <>
               <Link
                 href="/login"
-                className="rounded-full border border-white/30 bg-white/5 px-5 py-2 text-sm font-medium text-white transition hover:bg-white/12"
+                className="whitespace-nowrap rounded-full border border-white/30 bg-white/5 px-4 py-2 text-xs font-medium text-white transition hover:bg-white/12 xl:px-5 xl:text-sm"
               >
                 Sign In
               </Link>
               <Link
                 href="/signup"
-                className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#0ea5a0] to-[#10b981] px-5 py-2 text-sm font-semibold text-white shadow-lg shadow-teal-600/25 transition hover:brightness-110"
+                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-[#0ea5a0] to-[#10b981] px-4 py-2 text-xs font-semibold text-white shadow-lg shadow-teal-600/25 transition hover:brightness-110 xl:px-5 xl:text-sm"
               >
                 Get Started <ArrowRight className="size-4" />
               </Link>
@@ -153,7 +153,7 @@ export function PublicHeader({
       </div>
 
       {open && (
-        <div className="border-t border-white/10 bg-[#101c44] px-4 py-4 lg:hidden">
+        <div className="max-h-[calc(100dvh-68px)] overflow-y-auto border-t border-white/10 bg-[#101c44] px-4 py-4 lg:hidden">
           <div className="flex flex-col gap-1">
             {[...PRIMARY_LINKS, ...EXTRA_LINKS].map((l) => (
               <Link
@@ -283,7 +283,7 @@ export function PublicFooter({
 
       {/* Bottom Copyright Strip */}
       <div className="border-t border-white/10 bg-[#0a132e]">
-        <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-2 px-4 py-3.5 text-[11px] text-slate-400 sm:flex-row sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-2 px-4 pb-20 pt-3.5 text-center text-[11px] text-slate-400 sm:flex-row sm:px-6 sm:pb-4 sm:text-left lg:px-8">
           <p>© {new Date().getFullYear()} {brandName} OS. All rights reserved. Planning and analytics tools do not constitute regulated financial or legal advice.</p>
           <div className="flex items-center gap-4">
             <Link href="/privacy" className="hover:text-white">Privacy</Link>
@@ -305,7 +305,7 @@ export function PublicShell({
   isSignedIn,
 }: PublicShellProps) {
   return (
-    <div className="flex min-h-screen flex-col bg-bg text-fg">
+    <div className="flex min-h-screen flex-col overflow-x-clip bg-bg text-fg">
       <PublicHeader brandName={brandName} brandTagline={brandTagline} isSignedIn={isSignedIn} />
       <main className="flex-1">{children}</main>
       <PublicFooter brandName={brandName} footerTagline={footerTagline} footerScriptNote={footerScriptNote} />

@@ -61,7 +61,7 @@
   --font-script: var(--font-caveat), cursive;
 }
 
-html, body { background: var(--bg); color: var(--fg); }
+html, body { background: var(--bg); color: var(--fg); overflow-x: clip; max-width: 100%; }
 body { font-family: var(--font-sans); }
 
 ::selection { background: rgba(109, 40, 217, 0.2); }

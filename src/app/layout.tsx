@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Caveat, Inter, Plus_Jakarta_Sans, Noto_Sans_Devanagari } from "next/font/google";
+import { getPublicSupabaseEnv } from "@/lib/supabase/env";
 import "./globals.css";
+
+export const dynamic = "force-dynamic";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"] });
@@ -16,10 +19,13 @@ export const metadata: Metadata = {
 const themeScript = `try{var t=localStorage.getItem('thryeve-theme');if(t==='dark'){document.documentElement.dataset.theme='dark'}}catch(e){}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const publicSupabaseEnv = getPublicSupabaseEnv();
+  const publicEnvScript = `window.__THRYEVE_PUBLIC_ENV__=${JSON.stringify(publicSupabaseEnv).replace(/</g, "\\u003c")};`;
+
   return (
     <html lang="en" suppressHydrationWarning className={`${inter.variable} ${jakarta.variable} ${caveat.variable} ${devanagari.variable} h-full antialiased`}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: publicEnvScript + themeScript }} />
       </head>
       <body className="min-h-full">{children}</body>
     </html>

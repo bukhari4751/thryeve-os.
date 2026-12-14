@@ -211,68 +211,61 @@ export function HomepageClient({ content, isSignedIn }: { content: HomepageConte
       isSignedIn={isSignedIn}
     >
       {/* =====================================================================
-          BAND 1: HERO BANNER (Matches uploaded reference image composition)
+          BAND 1: RESPONSIVE HERO BANNER (Mobile / Tablet / Laptop / Desktop)
          ===================================================================== */}
       <section className="relative overflow-hidden border-b border-[#dbe7f6] bg-gradient-to-r from-[#e5f0fb] via-[#f7fbff] to-[#e9f4fc] dark:border-line dark:from-[#0b1533] dark:via-[#0e193b] dark:to-[#0a1d2e]">
         {/* Soft background blobs */}
         <div className="pointer-events-none absolute -left-24 top-0 h-72 w-72 rounded-full bg-sky-300/20 blur-3xl dark:bg-blue-500/10" />
         <div className="pointer-events-none absolute -right-24 bottom-0 h-72 w-72 rounded-full bg-teal-300/20 blur-3xl dark:bg-teal-500/10" />
 
-        <div className="relative mx-auto max-w-[1440px] px-4 pt-6 sm:px-6 lg:px-8 lg:pt-8">
-          <div className="grid items-end gap-6 lg:grid-cols-12 lg:gap-4">
-            {/* LEFT: Founder Portrait + Handwritten Callout */}
-            <div className="relative hidden lg:col-span-3 lg:flex lg:flex-col lg:justify-end">
-              {/* Handwritten callout positioned cleanly to the upper right of the founder */}
-              <div className="pointer-events-none absolute -right-4 top-2 z-20 max-w-[155px] -rotate-2 text-center">
-                <p className="font-script text-[22px] font-bold leading-[1.08] text-[#172554] dark:text-sky-200">
+        <div className="relative mx-auto max-w-[1440px] px-4 py-7 sm:px-6 sm:py-9 lg:px-8 lg:py-10">
+          <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-7 xl:gap-6">
+            {/* LEFT (Wide Desktop xl+): Handwritten Callout cleanly ABOVE Founder Portrait — zero overlap */}
+            <div className="hidden xl:col-span-3 xl:flex xl:flex-col xl:items-center xl:justify-end">
+              <div className="mb-2 flex items-center gap-1.5 text-center">
+                <p className="font-script text-[22px] font-bold leading-[1.1] text-[#172554] dark:text-sky-200">
                   {settings.hero_callout}
                 </p>
-                <svg viewBox="0 0 60 28" fill="none" className="mx-auto mt-0.5 h-6 w-12 text-[#1e3a8a] dark:text-sky-300">
-                  <path
-                    d="M12 4C18 16 32 22 48 16M48 16L41 12M48 16L43 22"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
               </div>
 
-              <div className="relative mx-auto w-full max-w-[295px] overflow-hidden rounded-t-3xl">
+              <div className="relative mx-auto w-full max-w-[270px] overflow-hidden rounded-3xl border border-white/70 bg-white/40 shadow-md dark:border-white/10">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={settings.hero_left_image_url}
                   alt="Entrepreneur planning a business"
-                  className="h-[275px] w-full object-cover object-top [mask-image:linear-gradient(to_right,transparent_0%,black_12%,black_85%,transparent_100%)]"
+                  className="h-[260px] w-full object-cover object-top"
                 />
               </div>
             </div>
 
-            {/* CENTER: Main Headline, Subtitle & 5 Feature Icons */}
-            <div className="pb-7 pt-2 lg:col-span-4 lg:pb-8">
-              {/* Mobile/Tablet handwritten badge */}
-              <p className="font-script text-xl font-bold text-[#1e3a8a] dark:text-sky-300 lg:hidden">
+            {/* CENTER: Main Headline, Subtitle & Clean Responsive Highlight Pills */}
+            <div className="min-w-0 lg:col-span-7 xl:col-span-4">
+              {/* Mobile / Tablet / Laptop handwritten callout */}
+              <p className="font-script text-xl font-bold text-[#1e3a8a] dark:text-sky-300 sm:text-2xl xl:hidden">
                 {settings.hero_callout}
               </p>
 
-              <h1 className="mt-1 font-display text-3xl font-extrabold leading-[1.12] tracking-tight text-[#0f1d45] dark:text-white sm:text-4xl xl:text-[40px]">
+              <h1 className="mt-1 font-display text-[28px] font-extrabold leading-[1.14] tracking-tight text-[#0f1d45] dark:text-white sm:text-4xl lg:text-[38px] xl:text-[36px] 2xl:text-[40px]">
                 {settings.hero_headline}
               </h1>
 
-              <p className="mt-3 text-[13.5px] leading-relaxed text-[#334155] dark:text-slate-300 sm:text-sm">
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#334155] dark:text-slate-300">
                 {settings.hero_subtitle}
               </p>
 
-              {/* 5 Mini Highlights Strip */}
-              <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-5 sm:gap-2">
+              {/* 5 Mini Highlights Strip — flex-wrap pills so icons & labels NEVER overlap on any screen */}
+              <div className="mt-5 flex flex-wrap gap-2">
                 {(settings.hero_highlights ?? []).map((item) => {
                   const Icon = resolveIcon(item.icon);
                   return (
-                    <div key={item.label} className="flex items-center gap-1.5">
-                      <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-[#e0ecff] text-[#2563eb] dark:bg-blue-500/20 dark:text-blue-300">
+                    <div
+                      key={item.label}
+                      className="inline-flex items-center gap-2 rounded-xl border border-[#cfe0fa] bg-white/85 px-2.5 py-1.5 shadow-2xs dark:border-white/10 dark:bg-white/8"
+                    >
+                      <span className="grid size-6 shrink-0 place-items-center rounded-lg bg-[#e0ecff] text-[#2563eb] dark:bg-blue-500/20 dark:text-blue-300">
                         <Icon className="size-3.5" />
                       </span>
-                      <span className="text-[11px] font-bold leading-tight text-[#1e293b] dark:text-slate-200">
+                      <span className="whitespace-nowrap text-[11.5px] font-bold leading-tight text-[#1e293b] dark:text-slate-100">
                         {item.label}
                       </span>
                     </div>
@@ -281,11 +274,11 @@ export function HomepageClient({ content, isSignedIn }: { content: HomepageConte
               </div>
             </div>
 
-            {/* RIGHT-CENTER + FAR RIGHT: Floating Journey Card & Storefront Visual */}
-            <div className="relative pb-7 lg:col-span-5 lg:pb-8">
-              <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center">
+            {/* RIGHT: Floating Journey Card + Storefront Visual (on 2xl wide desktop) */}
+            <div className="relative min-w-0 lg:col-span-5 xl:col-span-5">
+              <div className="relative flex flex-col gap-4 2xl:flex-row 2xl:items-center">
                 {/* Floating White Card: "Your Business Journey Starts Here" */}
-                <div className="relative z-20 w-full rounded-2xl border border-[#d6e4f7] bg-white/95 p-5 shadow-[0_14px_38px_-14px_rgba(15,29,69,0.18)] backdrop-blur-sm dark:border-line dark:bg-surface sm:max-w-[385px]">
+                <div className="relative z-20 w-full rounded-2xl border border-[#d6e4f7] bg-white/95 p-5 shadow-[0_14px_38px_-14px_rgba(15,29,69,0.18)] backdrop-blur-sm dark:border-line dark:bg-surface 2xl:max-w-[370px]">
                   <h2 className="font-display text-lg font-extrabold text-[#0f1d45] dark:text-white sm:text-[19px]">
                     {settings.hero_card_title}
                   </h2>
@@ -335,16 +328,15 @@ export function HomepageClient({ content, isSignedIn }: { content: HomepageConte
                   </div>
                 </div>
 
-                {/* Far-Right Storefront Visual + Floating Map-Pin Badge */}
-                <div className="relative hidden flex-1 xl:block">
-                  <div className="relative -ml-8 h-[235px] overflow-hidden rounded-2xl">
+                {/* Far-Right Storefront Visual + Floating Map-Pin Badge (2xl wide screens only so it never overlaps) */}
+                <div className="relative hidden flex-1 2xl:block">
+                  <div className="relative -ml-6 h-[235px] overflow-hidden rounded-2xl">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={settings.hero_right_image_url}
                       alt="Local boutique storefront"
                       className="h-full w-full object-cover object-right [mask-image:linear-gradient(to_left,black_70%,transparent_100%)]"
                     />
-                    {/* Floating blue badge matching mockup */}
                     <div className="absolute left-5 top-2.5 flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#2563eb] to-[#3b82f6] px-3 py-1.5 text-[10px] font-bold leading-tight text-white shadow-lg shadow-blue-600/30">
                       <MapPin className="size-3.5 shrink-0" />
                       <span className="max-w-[92px]">{settings.hero_right_badge}</span>
@@ -377,8 +369,8 @@ export function HomepageClient({ content, isSignedIn }: { content: HomepageConte
             </p>
           </div>
 
-          {/* 7-Stage Connected Row (7 cols on xl, clean grid on md/lg, responsive stack/cards on mobile) */}
-          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7">
+          {/* 7-Stage Connected Row (1 col mobile, 2 sm, 3 md tablet, 4 lg laptop, 7 xl desktop) */}
+          <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7">
             {content.journey_steps.map((step, index) => {
               const theme = STEP_THEMES[step.theme_color] ?? STEP_THEMES.blue;
               const href = isSignedIn ? step.target_route : `/signup?next=${encodeURIComponent(step.target_route)}`;
@@ -562,7 +554,7 @@ export function HomepageClient({ content, isSignedIn }: { content: HomepageConte
                 )}
 
                 {/* 7 Mini Journey Milestone Tiles */}
-                <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 md:col-span-9 xl:grid-cols-7">
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:col-span-9 md:grid-cols-4 xl:grid-cols-7">
                   {(activeCase.milestones ?? []).map((m, idx) => {
                     const Icon = resolveIcon(m.icon_key);
                     const isLast = idx === activeCase.milestones.length - 1;
@@ -619,7 +611,7 @@ export function HomepageClient({ content, isSignedIn }: { content: HomepageConte
               </div>
 
               {/* 4 White Mini Impact Tiles */}
-              <div className="mt-3.5 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
+              <div className="mt-3.5 grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-2">
                 {content.impact_metrics.map((metric) => {
                   const Icon = resolveIcon(metric.icon_key);
                   return (
