@@ -11,6 +11,7 @@ const caveat = Caveat({ variable: "--font-caveat", subsets: ["latin"], weight: [
 const devanagari = Noto_Sans_Devanagari({ variable: "--font-devanagari", subsets: ["devanagari"], weight: ["400", "500", "600", "700"] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://thryeveos.thryeve.com"),
   title: { default: "Thryeve OS — From Idea to a Profitable, Loan-Free Business", template: "%s · Thryeve OS" },
   description:
     "Thryeve OS is your complete business launch and growth platform — from discovery and demand validation to loan support, launch, growth, and faster loan repayment.",
