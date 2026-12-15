@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useMemo, useState, type FormEvent } from "react";
 import {
   BadgeCheck,
@@ -10,11 +11,14 @@ import {
   FileCheck2,
   FileText,
   Landmark,
+  Lock,
+  LogIn,
   MessageCircle,
   Search,
   ShieldCheck,
   Sparkles,
   Trash2,
+  UserPlus,
 } from "lucide-react";
 import {
   Badge,
@@ -148,8 +152,9 @@ export function ServiceProviderHub({
   const services = useMemo(() => loaded?.services ?? [], [loaded?.services]);
   const requests = useMemo(() => loaded?.requests ?? [], [loaded?.requests]);
 
-  // Apply modal state
+  // Apply & Login-first modal state
   const [selectedService, setSelectedService] = useState<ServiceCatalogItem | null>(null);
+  const [loginPromptService, setLoginPromptService] = useState<ServiceCatalogItem | null>(null);
   const [applicantName, setApplicantName] = useState(defaultName);
   const [applicantPhone, setApplicantPhone] = useState(defaultPhone);
   const [applicantEmail, setApplicantEmail] = useState(defaultEmail);
@@ -167,6 +172,10 @@ export function ServiceProviderHub({
   const loadAll = () => reload(true);
 
   function openApplyModal(svc: ServiceCatalogItem) {
+    if (!userId) {
+      setLoginPromptService(svc);
+      return;
+    }
     setSelectedService(svc);
     if (!applicantName && defaultName) setApplicantName(defaultName);
     if (!applicantPhone && defaultPhone) setApplicantPhone(defaultPhone);
@@ -180,6 +189,11 @@ export function ServiceProviderHub({
   async function handleSubmitApply(e: FormEvent, launchWhatsApp: boolean) {
     e.preventDefault();
     if (!selectedService) return;
+    if (!userId) {
+      setSelectedService(null);
+      setLoginPromptService(selectedService);
+      return;
+    }
     if (applicantName.trim().length < 2) {
       notify("error", "Please enter your full name.");
       return;
@@ -341,7 +355,7 @@ export function ServiceProviderHub({
         <Stat
           label={mode === "workspace" ? "My Service Orders" : "Direct WhatsApp Desk"}
           value={mode === "workspace" ? String(requests.length) : "Instant"}
-          hint={mode === "workspace" ? "Tracked live A-to-Z" : "Apply & chat directly"}
+          hint={mode === "workspace" ? "Live application tracking" : "Sign in to apply & track"}
           icon={<MessageCircle className="size-4" />}
           tone="teal"
         />
@@ -539,7 +553,47 @@ export function ServiceProviderHub({
         </div>
       )}
 
-      {/* Apply & WhatsApp Modal */}
+      {/* Login Required Modal (Shown first when guest clicks Apply) */}
+      <Modal
+        open={Boolean(loginPromptService)}
+        onClose={() => setLoginPromptService(null)}
+        title="Sign In Required to Apply"
+      >
+        {loginPromptService && (
+          <div className="space-y-4">
+            <div className="flex items-start gap-3 rounded-xl border border-blue/20 bg-blue/8 p-3.5 text-xs">
+              <div className="grid size-9 shrink-0 place-items-center rounded-xl bg-blue text-white">
+                <Lock className="size-4" />
+              </div>
+              <div>
+                <p className="font-display text-sm font-bold text-fg">{loginPromptService.name}</p>
+                <p className="mt-1 leading-relaxed text-muted">
+                  Please sign in or create your free Thryeve OS account first to apply for this service, share documents securely, and track your filing status live.
+                </p>
+              </div>
+            </div>
+
+            <div className="grid gap-2.5 sm:grid-cols-2">
+              <Link
+                href="/login?next=/app/services"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:brightness-110"
+              >
+                <LogIn className="size-4" />
+                Sign In to Apply
+              </Link>
+              <Link
+                href="/signup?next=/app/services"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-surface px-4 py-2.5 text-sm font-bold text-fg transition hover:bg-bg-soft"
+              >
+                <UserPlus className="size-4" />
+                Create Free Account
+              </Link>
+            </div>
+          </div>
+        )}
+      </Modal>
+
+      {/* Apply & WhatsApp Modal (Authenticated Users Only) */}
       <Modal
         open={Boolean(selectedService)}
         onClose={() => !submitting && setSelectedService(null)}
@@ -549,10 +603,10 @@ export function ServiceProviderHub({
           <form onSubmit={(e) => handleSubmitApply(e, true)} className="space-y-4">
             <div className="rounded-xl border border-green/25 bg-green/8 p-3 text-xs">
               <p className="font-bold text-green flex items-center gap-1.5">
-                <Sparkles className="size-3.5" /> Saved in Database + Instant WhatsApp Filing
+                <Sparkles className="size-3.5" /> Fast Online Filing + Instant WhatsApp Support
               </p>
               <p className="mt-1 text-muted">
-                Your application is saved securely with a reference ID, and WhatsApp opens directly with your pre-filled service details so our team can start processing immediately.
+                Submit your details to receive a tracking reference ID, and connect directly on WhatsApp with pre-filled details so our team can start processing immediately.
               </p>
             </div>
 

@@ -159,20 +159,10 @@ export function GoogleTrendsExplorer({ onSavedObservations }: { onSavedObservati
           </div>
         </div>
 
-        {/* Truthful unconfigured instructions */}
         {!statusLoading && !configured && (
-          <Notice tone="amber" title="Server API key required for live queries" icon={<KeyRound className="mt-0.5 size-4 shrink-0 text-amber" />}>
+          <Notice tone="amber" title="Live search-trend insights temporarily unavailable" icon={<KeyRound className="mt-0.5 size-4 shrink-0 text-amber" />}>
             <p>
-              No server-side key is active yet. To enable live queries via <span className="font-medium text-fg">SerpApi Google Trends</span> (or the official Google Trends API), add one of the following to <code className="rounded bg-bg px-1 py-0.5 text-fg">apps/web/.env.local</code> and restart the dev server:
-            </p>
-            <div className="mt-2 rounded-lg border border-line bg-bg/80 p-2.5 font-mono text-[11px] text-fg">
-              <div>SERPAPI_API_KEY=your_serpapi_key_here</div>
-              <div className="mt-1 text-muted"># Or official Google Trends API:</div>
-              <div>GOOGLE_TRENDS_API_BASE_URL=https://...</div>
-              <div>GOOGLE_TRENDS_API_KEY=your_google_key_here</div>
-            </div>
-            <p className="mt-2">
-              Credentials stay strictly on the server and are never exposed to the browser. Never fabricate trend numbers when unconfigured.
+              Live search-trend lookups are currently paused. Please try again shortly or reach out to our support team on WhatsApp for assistance.
             </p>
           </Notice>
         )}

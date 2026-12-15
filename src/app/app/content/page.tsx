@@ -720,8 +720,7 @@ export default function ContentStudioPage() {
       >
         Direct integrations with Meta / Instagram, LinkedIn, and YouTube are not connected yet. Scheduling tracks your
         internal editorial calendar, and marking an item Published requires entering and confirming a live public URL.
-        Approvals and publishing transitions are enforced both in the UI and by database triggers (Owner, Admin, or
-        Marketing roles only).
+        Approvals and publishing transitions are role-protected (Owner, Admin, or Marketing roles only).
       </Notice>
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">

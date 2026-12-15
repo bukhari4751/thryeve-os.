@@ -19,7 +19,7 @@ const TIERS = [
     name: "Institutional / Partner",
     tag: "Custom",
     summary: "For incubators, advisory practices and multi-business groups.",
-    features: ["Multi-tenant workspace switching", "Scoped read-only Partner / Auditor roles", "Admin Audit Logs & dedicated support", "Custom integrations subject to API authorization"],
+    features: ["Multiple business workspaces", "Scoped read-only Partner / Auditor roles", "Activity Logs & dedicated support", "Custom integrations subject to API authorization"],
   },
 ];
 

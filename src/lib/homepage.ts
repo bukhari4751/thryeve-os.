@@ -131,7 +131,7 @@ export async function fetchHomepageContent(): Promise<{ content: HomepageContent
         case_studies: [],
         impact_metrics: [],
         live_stats: { businesses: 0, opportunities: 0, experiments: 0, loans: 0, strategies: 0 },
-        error: error?.message ?? "Unable to load homepage content from database.",
+        error: error?.message ?? "Unable to load homepage content right now.",
       },
     };
   }

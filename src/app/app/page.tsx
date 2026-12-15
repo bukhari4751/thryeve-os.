@@ -225,7 +225,7 @@ export default function OverviewPage() {
       <PageHeader
         eyebrow={business ? `${business.name} · ${business.stage.toUpperCase()}` : `${tenant.name} · All Businesses`}
         title="My Business Journey"
-        description="Live command center computed strictly from your real Supabase records across all 7 stages — zero dummy figures."
+        description="Track your complete 7-stage business journey, live pipeline metrics, monthly cash flow, and upcoming launch tasks."
         actions={
           <>
             <InlineTrendsCheck defaultQuery={business?.category || business?.name || "cloud kitchen"} buttonLabel="Google Trends" />

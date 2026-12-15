@@ -3,7 +3,7 @@ import { MarketingSectionPage } from "@/components/marketing-page";
 const FAQS = [
   {
     q: "Does Thryeve OS use dummy or fabricated market data?",
-    a: "No. Every dashboard metric, experiment conversion rate, lead score, cash-flow entry and loan schedule is computed strictly from real records stored in your workspace's PostgreSQL database.",
+    a: "No. Every dashboard metric, experiment conversion rate, lead score, cash-flow entry and loan schedule is computed strictly from your real business workspace records.",
   },
   {
     q: "Does Thryeve OS guarantee loan approval or business profit?",
