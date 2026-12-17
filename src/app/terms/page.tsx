@@ -21,7 +21,7 @@ export default async function TermsPage() {
     subtitle: "Legal conditions governing use of Thryeve OS across Web, Android, and iOS.",
     version: "2.0",
     effective_date: new Date().toISOString().slice(0, 10),
-    contact_email: "support@thryeveos.com",
+    contact_email: "thryeve@gmail.com",
     grievance_officer: "Legal & Compliance Desk, Thryeve OS (India)",
     sections: [
       {

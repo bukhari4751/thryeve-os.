@@ -27,7 +27,7 @@ async function loadWhatsappConfig(): Promise<WhatsappConfig> {
         .eq("id", "default")
         .maybeSingle();
       const cfg: WhatsappConfig = {
-        whatsapp_number: String(data?.whatsapp_number ?? "").trim(),
+        whatsapp_number: String(data?.whatsapp_number ?? "").trim() || "919906192798",
         whatsapp_label: String(data?.whatsapp_label ?? "Chat on WhatsApp"),
         whatsapp_default_message: String(
           data?.whatsapp_default_message ??
@@ -39,7 +39,7 @@ async function loadWhatsappConfig(): Promise<WhatsappConfig> {
       return cfg;
     } catch {
       return {
-        whatsapp_number: "",
+        whatsapp_number: "919906192798",
         whatsapp_label: "Chat on WhatsApp",
         whatsapp_default_message: "Hi Thryeve Team! I want help with my business idea, government schemes & loan subsidies.",
         whatsapp_enabled: true,

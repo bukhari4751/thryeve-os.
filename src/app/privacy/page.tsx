@@ -17,7 +17,7 @@ export default async function PrivacyPage() {
     subtitle: "How Thryeve OS collects, uses, secures, and protects your data across Web, Android, and iOS.",
     version: "2.0",
     effective_date: new Date().toISOString().slice(0, 10),
-    contact_email: "support@thryeveos.com",
+    contact_email: "thryeve@gmail.com",
     grievance_officer: "Privacy & Grievance Officer, Thryeve OS (India)",
     sections: [
       {

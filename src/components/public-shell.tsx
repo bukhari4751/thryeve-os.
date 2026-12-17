@@ -278,6 +278,8 @@ export function PublicFooter({
             <li><Link href="/contact" className="hover:text-white">Contact &amp; Support</Link></li>
             <li><Link href="/privacy" className="hover:text-white">Privacy Policy</Link></li>
             <li><Link href="/terms" className="hover:text-white">Terms of Service</Link></li>
+            <li><a href="tel:+919906192798" className="font-medium text-teal-300 hover:text-white">+91 99061 92798</a></li>
+            <li><a href="mailto:thryeve@gmail.com" className="text-slate-200 hover:text-white">thryeve@gmail.com</a></li>
           </ul>
         </div>
       </div>
