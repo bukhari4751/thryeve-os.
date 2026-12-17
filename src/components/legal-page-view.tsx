@@ -1,8 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { Calendar, FileText, Mail, Printer, ShieldCheck } from "lucide-react";
-import { WhatsAppChatButton } from "@/components/whatsapp-button";
+import { Calendar, FileText, Mail, Phone, Printer, ShieldCheck } from "lucide-react";
+import {
+  cleanWhatsappDigits,
+  formatWhatsappPhone,
+  useSiteContactConfig,
+  WhatsAppChatButton,
+} from "@/components/whatsapp-button";
 
 export type LegalSection = {
   heading: string;
@@ -28,6 +33,10 @@ export function LegalPageView({
   doc: LegalDocumentRecord;
   secondaryDoc?: LegalDocumentRecord | null;
 }) {
+  const contact = useSiteContactConfig();
+  const liveEmail = doc.contact_email?.trim() || contact.support_email;
+  const phoneDigits = cleanWhatsappDigits(contact.whatsapp_number);
+  const formattedPhone = formatWhatsappPhone(phoneDigits);
   const sections = Array.isArray(doc.sections) ? doc.sections : [];
   const secSections = secondaryDoc && Array.isArray(secondaryDoc.sections) ? secondaryDoc.sections : [];
 
@@ -63,7 +72,7 @@ export function LegalPageView({
             stage={`legal_${doc.slug}`}
             title={doc.title}
             label="Questions? Chat on WhatsApp"
-            message={`Hi Thryeve Team! I have a question regarding your ${doc.title} (v${doc.version}).`}
+            message={`${contact.whatsapp_default_message}\n(Regarding: ${doc.title} v${doc.version})`}
           />
           <Link
             href={doc.slug === "privacy-policy" ? "/terms" : "/privacy"}
@@ -133,8 +142,15 @@ export function LegalPageView({
         <p className="mt-1 flex items-center gap-1.5 text-sm text-muted">
           <Mail className="size-4 text-teal" />
           <strong>Official Email:</strong>{" "}
-          <a href={`mailto:${doc.contact_email}`} className="font-semibold text-blue underline">
-            {doc.contact_email}
+          <a href={`mailto:${liveEmail}`} className="font-semibold text-blue underline">
+            {liveEmail}
+          </a>
+        </p>
+        <p className="mt-1 flex items-center gap-1.5 text-sm text-muted">
+          <Phone className="size-4 text-[#16a34a]" />
+          <strong>Phone &amp; WhatsApp:</strong>{" "}
+          <a href={`tel:+${phoneDigits}`} className="font-semibold text-blue underline">
+            {formattedPhone}
           </a>
         </p>
         <p className="mt-2 text-xs text-muted">

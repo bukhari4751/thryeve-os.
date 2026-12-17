@@ -5,60 +5,136 @@ import { MessageCircle } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
 
-type WhatsappConfig = {
+export const DEFAULT_WHATSAPP_NUMBER = "919906192798";
+export const DEFAULT_SUPPORT_EMAIL = "thryeve@gmail.com";
+export const DEFAULT_WHATSAPP_LABEL = "Chat on WhatsApp";
+export const DEFAULT_WHATSAPP_MESSAGE =
+  "Hello Dear Thryeve, I would like to connect regarding starting and growing my business with Thryeve OS.";
+
+export type SiteContactConfig = {
   whatsapp_number: string;
   whatsapp_label: string;
   whatsapp_default_message: string;
   whatsapp_enabled: boolean;
+  support_email: string;
 };
 
-let cachedConfig: WhatsappConfig | null = null;
-let inflight: Promise<WhatsappConfig> | null = null;
+const CONTACT_UPDATED_EVENT = "thryeve-contact-config-updated";
+const CACHE_TTL_MS = 20_000;
 
-async function loadWhatsappConfig(): Promise<WhatsappConfig> {
-  if (cachedConfig) return cachedConfig;
-  if (inflight) return inflight;
-  inflight = (async () => {
-    try {
-      const supabase = createClient();
-      const { data } = await supabase
-        .from("homepage_settings")
-        .select("whatsapp_number,whatsapp_label,whatsapp_default_message,whatsapp_enabled")
-        .eq("id", "default")
-        .maybeSingle();
-      const cfg: WhatsappConfig = {
-        whatsapp_number: String(data?.whatsapp_number ?? "").trim() || "919906192798",
-        whatsapp_label: String(data?.whatsapp_label ?? "Chat on WhatsApp"),
-        whatsapp_default_message: String(
-          data?.whatsapp_default_message ??
-            "Hi Thryeve Team! I want help with my business idea, government schemes, loan subsidies & launch roadmap.",
-        ),
-        whatsapp_enabled: data?.whatsapp_enabled !== false,
-      };
-      cachedConfig = cfg;
-      return cfg;
-    } catch {
-      return {
-        whatsapp_number: "919906192798",
-        whatsapp_label: "Chat on WhatsApp",
-        whatsapp_default_message: "Hi Thryeve Team! I want help with my business idea, government schemes & loan subsidies.",
-        whatsapp_enabled: true,
-      };
-    } finally {
-      inflight = null;
-    }
-  })();
-  return inflight;
-}
+let cachedConfig: SiteContactConfig | null = null;
+let cachedAt = 0;
+let inflight: Promise<SiteContactConfig> | null = null;
 
 export function cleanWhatsappDigits(raw: string): string {
   return raw.replace(/[^\d]/g, "");
 }
 
+export function formatWhatsappPhone(raw: string): string {
+  const digits = cleanWhatsappDigits(raw || DEFAULT_WHATSAPP_NUMBER);
+  if (digits.length === 12 && digits.startsWith("91")) {
+    return `+91 ${digits.slice(2, 7)} ${digits.slice(7)}`;
+  }
+  if (digits.length === 10) {
+    return `+91 ${digits.slice(0, 5)} ${digits.slice(5)}`;
+  }
+  return digits ? `+${digits}` : "+91 99061 92798";
+}
+
+export function clearContactConfigCache() {
+  cachedConfig = null;
+  cachedAt = 0;
+  inflight = null;
+}
+
+export function notifyContactConfigUpdated(partial?: Partial<SiteContactConfig>) {
+  if (partial && cachedConfig) {
+    cachedConfig = { ...cachedConfig, ...partial };
+    cachedAt = Date.now();
+  } else {
+    clearContactConfigCache();
+  }
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new Event(CONTACT_UPDATED_EVENT));
+  }
+}
+
+export async function loadSiteContactConfig(force = false): Promise<SiteContactConfig> {
+  if (!force && cachedConfig && Date.now() - cachedAt < CACHE_TTL_MS) {
+    return cachedConfig;
+  }
+  if (!force && inflight) return inflight;
+
+  inflight = (async () => {
+    try {
+      const supabase = createClient();
+      const { data } = await supabase
+        .from("homepage_settings")
+        .select("whatsapp_number,whatsapp_label,whatsapp_default_message,whatsapp_enabled,support_email")
+        .eq("id", "default")
+        .maybeSingle();
+
+      const cfg: SiteContactConfig = {
+        whatsapp_number: cleanWhatsappDigits(String(data?.whatsapp_number ?? "")) || DEFAULT_WHATSAPP_NUMBER,
+        whatsapp_label: String(data?.whatsapp_label ?? "").trim() || DEFAULT_WHATSAPP_LABEL,
+        whatsapp_default_message: String(data?.whatsapp_default_message ?? "").trim() || DEFAULT_WHATSAPP_MESSAGE,
+        whatsapp_enabled: data?.whatsapp_enabled !== false,
+        support_email: String(data?.support_email ?? "").trim() || DEFAULT_SUPPORT_EMAIL,
+      };
+      cachedConfig = cfg;
+      cachedAt = Date.now();
+      return cfg;
+    } catch {
+      return (
+        cachedConfig ?? {
+          whatsapp_number: DEFAULT_WHATSAPP_NUMBER,
+          whatsapp_label: DEFAULT_WHATSAPP_LABEL,
+          whatsapp_default_message: DEFAULT_WHATSAPP_MESSAGE,
+          whatsapp_enabled: true,
+          support_email: DEFAULT_SUPPORT_EMAIL,
+        }
+      );
+    } finally {
+      inflight = null;
+    }
+  })();
+
+  return inflight;
+}
+
+export function useSiteContactConfig(initial?: Partial<SiteContactConfig>): SiteContactConfig {
+  const [cfg, setCfg] = useState<SiteContactConfig>(() => ({
+    whatsapp_number: cleanWhatsappDigits(initial?.whatsapp_number ?? "") || cachedConfig?.whatsapp_number || DEFAULT_WHATSAPP_NUMBER,
+    whatsapp_label: initial?.whatsapp_label?.trim() || cachedConfig?.whatsapp_label || DEFAULT_WHATSAPP_LABEL,
+    whatsapp_default_message:
+      initial?.whatsapp_default_message?.trim() || cachedConfig?.whatsapp_default_message || DEFAULT_WHATSAPP_MESSAGE,
+    whatsapp_enabled: initial?.whatsapp_enabled ?? cachedConfig?.whatsapp_enabled ?? true,
+    support_email: initial?.support_email?.trim() || cachedConfig?.support_email || DEFAULT_SUPPORT_EMAIL,
+  }));
+
+  useEffect(() => {
+    let active = true;
+    const sync = (force = false) => {
+      loadSiteContactConfig(force).then((next) => {
+        if (active) setCfg(next);
+      });
+    };
+    sync(false);
+    const onUpdate = () => sync(true);
+    window.addEventListener(CONTACT_UPDATED_EVENT, onUpdate);
+    return () => {
+      active = false;
+      window.removeEventListener(CONTACT_UPDATED_EVENT, onUpdate);
+    };
+  }, []);
+
+  return cfg;
+}
+
 export function buildWhatsappUrl(phone: string, message: string): string {
-  const digits = cleanWhatsappDigits(phone);
+  const digits = cleanWhatsappDigits(phone) || DEFAULT_WHATSAPP_NUMBER;
   const encoded = encodeURIComponent(message.trim());
-  return digits ? `https://wa.me/${digits}?text=${encoded}` : `https://wa.me/?text=${encoded}`;
+  return `https://wa.me/${digits}?text=${encoded}`;
 }
 
 export async function openWhatsappWithLog(params: {
@@ -69,9 +145,9 @@ export async function openWhatsappWithLog(params: {
   businessId?: string | null;
   userId?: string | null;
 }) {
-  const cfg = await loadWhatsappConfig();
-  const finalMsg = (params.message?.trim() || cfg.whatsapp_default_message).trim();
-  const targetPhone = cleanWhatsappDigits(cfg.whatsapp_number);
+  const cfg = await loadSiteContactConfig();
+  const finalMsg = (params.message?.trim() || cfg.whatsapp_default_message || DEFAULT_WHATSAPP_MESSAGE).trim();
+  const targetPhone = cleanWhatsappDigits(cfg.whatsapp_number) || DEFAULT_WHATSAPP_NUMBER;
 
   // Best-effort A-to-Z database log of every WhatsApp click
   try {
@@ -166,17 +242,12 @@ export function FloatingWhatsAppWidget({
   userId?: string | null;
   contextLabel?: string;
 }) {
-  const [cfg, setCfg] = useState<WhatsappConfig | null>(null);
+  const cfg = useSiteContactConfig();
 
-  useEffect(() => {
-    loadWhatsappConfig().then(setCfg);
-  }, []);
+  if (!cfg.whatsapp_enabled) return null;
 
-  if (cfg && !cfg.whatsapp_enabled) return null;
-
-  const msg = contextLabel
-    ? `Hi Thryeve Team! I am working on "${contextLabel}" and want guidance on business setup, government schemes & loan subsidies.`
-    : cfg?.whatsapp_default_message;
+  const baseMessage = cfg.whatsapp_default_message || DEFAULT_WHATSAPP_MESSAGE;
+  const msg = contextLabel ? `${baseMessage}\n(Workspace: ${contextLabel})` : baseMessage;
 
   return (
     <button
@@ -195,7 +266,7 @@ export function FloatingWhatsAppWidget({
       className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-3 text-sm font-bold text-white shadow-xl shadow-[#25D366]/30 ring-2 ring-white/80 transition hover:scale-[1.03] hover:bg-[#1ebe5d]"
     >
       <MessageCircle className="size-5 fill-white/15" />
-      <span className="hidden sm:inline">{cfg?.whatsapp_label || "WhatsApp Support"}</span>
+      <span className="hidden sm:inline">{cfg.whatsapp_label || DEFAULT_WHATSAPP_LABEL}</span>
     </button>
   );
 }

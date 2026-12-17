@@ -4,7 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSyncExternalStore, useState, type ReactNode } from "react";
 import { ArrowRight, Menu, Moon, Sun, X } from "lucide-react";
-import { FloatingWhatsAppWidget } from "@/components/whatsapp-button";
+import {
+  cleanWhatsappDigits,
+  FloatingWhatsAppWidget,
+  formatWhatsappPhone,
+  useSiteContactConfig,
+} from "@/components/whatsapp-button";
 import { cn } from "@/lib/utils";
 
 const PRIMARY_LINKS = [
@@ -51,6 +56,8 @@ export type PublicShellProps = {
   brandTagline?: string;
   footerTagline?: string;
   footerScriptNote?: string;
+  whatsappNumber?: string;
+  supportEmail?: string;
   isSignedIn?: boolean;
 };
 
@@ -203,8 +210,17 @@ export function PublicFooter({
   brandName = "Thryeve OS",
   footerTagline = "Local Businesses | Stronger Communities | A Better Tomorrow",
   footerScriptNote = "Your idea. Our platform. Real growth.",
-}: Pick<PublicShellProps, "brandName" | "footerTagline" | "footerScriptNote">) {
+  whatsappNumber,
+  supportEmail,
+}: Pick<PublicShellProps, "brandName" | "footerTagline" | "footerScriptNote" | "whatsappNumber" | "supportEmail">) {
   const osBrand = /\bos$/i.test(brandName.trim()) ? brandName.trim() : `${brandName.trim()} OS`;
+  const contact = useSiteContactConfig({
+    whatsapp_number: whatsappNumber,
+    support_email: supportEmail,
+  });
+  const phoneDigits = cleanWhatsappDigits(contact.whatsapp_number);
+  const formattedPhone = formatWhatsappPhone(phoneDigits);
+  const email = contact.support_email;
   return (
     <footer className="border-t border-white/10 bg-[#0d1839] text-slate-300">
       {/* Top Signature Navy Banner (Matches Reference Mockup) */}
@@ -278,8 +294,8 @@ export function PublicFooter({
             <li><Link href="/contact" className="hover:text-white">Contact &amp; Support</Link></li>
             <li><Link href="/privacy" className="hover:text-white">Privacy Policy</Link></li>
             <li><Link href="/terms" className="hover:text-white">Terms of Service</Link></li>
-            <li><a href="tel:+919906192798" className="font-medium text-teal-300 hover:text-white">+91 99061 92798</a></li>
-            <li><a href="mailto:thryeve@gmail.com" className="text-slate-200 hover:text-white">thryeve@gmail.com</a></li>
+            <li><a href={`tel:+${phoneDigits}`} className="font-medium text-teal-300 hover:text-white">{formattedPhone}</a></li>
+            <li><a href={`mailto:${email}`} className="text-slate-200 hover:text-white">{email}</a></li>
           </ul>
         </div>
       </div>
@@ -305,13 +321,21 @@ export function PublicShell({
   brandTagline,
   footerTagline,
   footerScriptNote,
+  whatsappNumber,
+  supportEmail,
   isSignedIn,
 }: PublicShellProps) {
   return (
     <div className="flex min-h-screen flex-col overflow-x-clip bg-bg text-fg">
       <PublicHeader brandName={brandName} brandTagline={brandTagline} isSignedIn={isSignedIn} />
       <main className="flex-1">{children}</main>
-      <PublicFooter brandName={brandName} footerTagline={footerTagline} footerScriptNote={footerScriptNote} />
+      <PublicFooter
+        brandName={brandName}
+        footerTagline={footerTagline}
+        footerScriptNote={footerScriptNote}
+        whatsappNumber={whatsappNumber}
+        supportEmail={supportEmail}
+      />
       <FloatingWhatsAppWidget stage="public_site" />
     </div>
   );

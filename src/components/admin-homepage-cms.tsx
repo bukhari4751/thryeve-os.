@@ -14,6 +14,7 @@ import type {
   HomepageSettings,
   HomepageTool,
 } from "@/lib/homepage";
+import { AdminContactWhatsappCard } from "@/components/admin-contact-card";
 import { errorMessage } from "@/lib/utils";
 
 type CmsSection = "hero" | "steps" | "tools" | "cases" | "impact";
@@ -94,10 +95,6 @@ export function AdminHomepageCms() {
           impact_cta_note: settings.impact_cta_note,
           footer_tagline: settings.footer_tagline,
           footer_script_note: settings.footer_script_note,
-          whatsapp_number: (settings.whatsapp_number ?? "").trim(),
-          whatsapp_label: (settings.whatsapp_label ?? "Chat on WhatsApp").trim(),
-          whatsapp_default_message: (settings.whatsapp_default_message ?? "").trim(),
-          whatsapp_enabled: settings.whatsapp_enabled !== false,
           updated_by: user.id,
         })
         .eq("id", "default");
@@ -320,7 +317,10 @@ export function AdminHomepageCms() {
 
       {/* HERO & HEADINGS */}
       {section === "hero" && (
-        <Card>
+        <div className="space-y-5">
+          <AdminContactWhatsappCard onSaved={() => reload(true)} />
+
+          <Card>
           <CardHeader
             title="Hero Banner, Section Headings & Footer"
             subtitle="Stored in public.homepage_settings (id = 'default')"
@@ -384,27 +384,9 @@ export function AdminHomepageCms() {
             <Field label="Footer Handwritten Note">
               <Input value={settings.footer_script_note} onChange={(e) => setHeroDraft((p) => ({ ...p, footer_script_note: e.target.value }))} />
             </Field>
-            <Field label="WhatsApp Business Phone (with country code, e.g. 919876543210)">
-              <Input
-                value={settings.whatsapp_number ?? ""}
-                placeholder="919876543210"
-                onChange={(e) => setHeroDraft((p) => ({ ...p, whatsapp_number: e.target.value }))}
-              />
-            </Field>
-            <Field label="WhatsApp Button Label">
-              <Input
-                value={settings.whatsapp_label ?? "Chat on WhatsApp"}
-                onChange={(e) => setHeroDraft((p) => ({ ...p, whatsapp_label: e.target.value }))}
-              />
-            </Field>
-            <Field label="WhatsApp Default Chat Message" className="md:col-span-2">
-              <Input
-                value={settings.whatsapp_default_message ?? ""}
-                onChange={(e) => setHeroDraft((p) => ({ ...p, whatsapp_default_message: e.target.value }))}
-              />
-            </Field>
           </div>
-        </Card>
+          </Card>
+        </div>
       )}
 
       {/* 7-STEP JOURNEY */}

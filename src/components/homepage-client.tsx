@@ -208,6 +208,8 @@ export function HomepageClient({ content, isSignedIn }: { content: HomepageConte
       brandTagline={settings.brand_tagline}
       footerTagline={settings.footer_tagline}
       footerScriptNote={settings.footer_script_note}
+      whatsappNumber={settings.whatsapp_number}
+      supportEmail={settings.support_email}
       isSignedIn={isSignedIn}
     >
       {/* =====================================================================

@@ -43,6 +43,7 @@ import { cn, errorMessage, formatDate, formatNumber, timeAgo } from "@/lib/utils
 import type { AiGatewayStatus } from "@/lib/ai-gateway";
 import type { TrendsProviderStatus } from "@/lib/trends-provider";
 import { AdminHomepageCms } from "@/components/admin-homepage-cms";
+import { AdminContactWhatsappCard } from "@/components/admin-contact-card";
 import {
   AdminLegalCms,
   AdminSchemesManager,
@@ -408,6 +409,8 @@ export default function PlatformAdminPage() {
           {/* ------------------------------------------------ OVERVIEW */}
           {tab === "overview" && (
             <div className="space-y-6">
+              <AdminContactWhatsappCard onSaved={() => reload(true)} />
+
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <Stat
                   label="Organizations (Tenants)"

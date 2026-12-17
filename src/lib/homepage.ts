@@ -35,6 +35,7 @@ export type HomepageSettings = {
   whatsapp_label?: string;
   whatsapp_default_message?: string;
   whatsapp_enabled?: boolean;
+  support_email?: string;
   updated_at?: string;
 };
 
