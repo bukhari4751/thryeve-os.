@@ -18,15 +18,19 @@ export default async function TermsPage() {
   const terms = list.find((d) => d.slug === "terms-and-conditions") ?? {
     slug: "terms-and-conditions",
     title: "Terms & Conditions",
-    subtitle: "Legal conditions governing use of Thryeve OS across Web, Android, and iOS.",
-    version: "2.0",
+    subtitle: "Legal terms governing use of Thryeve OS (operated by Thryeve Pvt. Ltd.) across Web, Android, and iOS.",
+    version: "3.0",
     effective_date: new Date().toISOString().slice(0, 10),
     contact_email: "thryeve@gmail.com",
-    grievance_officer: "Legal & Compliance Desk, Thryeve OS (India)",
+    grievance_officer: "Legal & Compliance Desk, Thryeve Pvt. Ltd. (India)",
     sections: [
       {
-        heading: "1. Planning & Decision-Support",
-        body: "Opportunity scores, AI blueprints, government scheme guides, and loan repayment schedules are planning aids. Thryeve OS does not guarantee loan approvals or business profits.",
+        heading: "1. Legal Entity & Non-Government Affiliation Disclaimer",
+        body: "Thryeve OS is operated by Thryeve Pvt. Ltd., a registered private limited company in India, and is NOT an official government application or agency. Users may apply directly via official government portal links provided on every service/scheme card or request assisted filing via our WhatsApp customer support desk, which gathers requirements and documents with explicit user consent before submitting on their behalf.",
+      },
+      {
+        heading: "2. Planning & Decision-Support",
+        body: "Opportunity scores, AI blueprints, government scheme guides, and loan repayment schedules are planning aids. Thryeve Pvt. Ltd. does not guarantee loan approvals or business profits.",
       },
     ],
   };

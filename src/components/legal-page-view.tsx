@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Calendar, FileText, Mail, Phone, Printer, ShieldCheck } from "lucide-react";
+import { AlertTriangle, Calendar, FileText, Mail, Phone, Printer, ShieldCheck } from "lucide-react";
 import {
   cleanWhatsappDigits,
   formatWhatsappPhone,
@@ -43,10 +43,10 @@ export function LegalPageView({
   return (
     <div className="mx-auto max-w-4xl space-y-6 px-4 py-10 sm:px-6 lg:px-8">
       {/* Header Banner */}
-      <div className="rounded-3xl border border-line bg-gradient-to-br from-[#0d1839] via-[#132556] to-[#0f3d4c] p-6 text-white shadow-xl sm:p-8">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-teal-200">
-            <ShieldCheck className="size-3.5" /> Official Thryeve OS Legal Policy · Web, Android &amp; iOS
+      <div className="rounded-3xl border border-line bg-gradient-to-br from-[#0d1839] via-[#132556] to-[#0f3d4c] p-5 text-white shadow-xl sm:p-8">
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
+          <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[11px] font-semibold text-teal-200 sm:text-xs">
+            <ShieldCheck className="size-3.5 shrink-0" /> Thryeve Pvt. Ltd. · Legal Policy (Web, Android &amp; iOS)
           </div>
           <div className="flex flex-wrap items-center gap-2 text-xs">
             <span className="rounded-full bg-white/12 px-2.5 py-1 font-semibold">v{doc.version}</span>
@@ -56,8 +56,8 @@ export function LegalPageView({
           </div>
         </div>
 
-        <h1 className="mt-4 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">{doc.title}</h1>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-200">{doc.subtitle}</p>
+        <h1 className="mt-4 font-display text-2xl font-extrabold tracking-tight sm:text-4xl">{doc.title}</h1>
+        <p className="mt-2 max-w-2xl text-xs leading-relaxed text-slate-200 sm:text-sm">{doc.subtitle}</p>
 
         <div className="mt-5 flex flex-wrap items-center gap-2.5">
           <button
@@ -81,6 +81,24 @@ export function LegalPageView({
             <FileText className="size-3.5" />
             {doc.slug === "privacy-policy" ? "View Terms & Conditions" : "View Privacy Policy"}
           </Link>
+        </div>
+      </div>
+
+      {/* Non-Government Private Company Disclosure Banner */}
+      <div className="rounded-2xl border border-amber/35 bg-amber/8 p-4 sm:p-5">
+        <div className="flex items-start gap-3">
+          <AlertTriangle className="mt-0.5 size-5 shrink-0 text-amber" />
+          <div className="space-y-1.5 text-xs leading-relaxed text-fg sm:text-sm">
+            <p className="font-display font-bold text-fg">
+              Important Notice: Independent Private Company (Thryeve Pvt. Ltd.) — NOT a Government App or Website
+            </p>
+            <p className="text-muted">
+              Thryeve OS is owned and operated by <strong className="text-fg">Thryeve Pvt. Ltd.</strong>, a privately registered company in India, and is{" "}
+              <strong className="text-fg">not affiliated with, endorsed by, or an official portal of the Government of India or any State Government</strong>. We provide private business consulting and assisted filing services — when you request a service, our customer support team connects via{" "}
+              <strong className="text-fg">WhatsApp ({formattedPhone})</strong> to collect your requirements and consent-based documents before applying on your behalf. Direct{" "}
+              <strong className="text-fg">Official Website</strong> links to official government portals are also provided on every service and scheme card.
+            </p>
+          </div>
         </div>
       </div>
 

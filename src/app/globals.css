@@ -61,8 +61,19 @@
   --font-script: var(--font-caveat), cursive;
 }
 
-html, body { background: var(--bg); color: var(--fg); overflow-x: clip; max-width: 100%; }
-body { font-family: var(--font-sans); }
+html, body {
+  background: var(--bg);
+  color: var(--fg);
+  overflow-x: clip;
+  max-width: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+button, a { touch-action: manipulation; }
 
 ::selection { background: rgba(109, 40, 217, 0.2); }
 
@@ -119,4 +130,7 @@ body { font-family: var(--font-sans); }
 }
 
 input, select, textarea { font: inherit; }
+@media (max-width: 767px) {
+  input, select, textarea { font-size: 16px; }
+}
 :focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }

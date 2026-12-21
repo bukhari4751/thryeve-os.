@@ -300,11 +300,14 @@ export function PublicFooter({
         </div>
       </div>
 
-      {/* Bottom Copyright Strip */}
+      {/* Bottom Copyright & Non-Government Disclosure Strip */}
       <div className="border-t border-white/10 bg-[#0a132e]">
-        <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-2 px-4 pb-20 pt-3.5 text-center text-[11px] text-slate-400 sm:flex-row sm:px-6 sm:pb-4 sm:text-left lg:px-8">
-          <p>© {new Date().getFullYear()} {osBrand}. All rights reserved. Planning and analytics tools do not constitute regulated financial or legal advice.</p>
-          <div className="flex items-center gap-4">
+        <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-2 px-4 pb-[calc(4.75rem+env(safe-area-inset-bottom))] pt-3.5 text-center text-[11px] text-slate-400 sm:flex-row sm:px-6 sm:pb-4 sm:text-left lg:px-8">
+          <p className="max-w-3xl leading-relaxed">
+            © {new Date().getFullYear()} {osBrand} · Operated by <strong className="text-slate-200">Thryeve Pvt. Ltd.</strong> (Registered Private Company, India).{" "}
+            <strong className="text-amber-300">Not an official government website or app.</strong> Assisted business registration services are provided privately with user consent; official government portal links are displayed on every service &amp; scheme card.
+          </p>
+          <div className="flex shrink-0 items-center gap-4">
             <Link href="/privacy" className="hover:text-white">Privacy</Link>
             <Link href="/terms" className="hover:text-white">Terms</Link>
             <Link href="/contact" className="hover:text-white">Support</Link>

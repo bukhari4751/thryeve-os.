@@ -263,7 +263,7 @@ export function FloatingWhatsAppWidget({
         })
       }
       aria-label="Chat with Thryeve on WhatsApp"
-      className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-3 text-sm font-bold text-white shadow-xl shadow-[#25D366]/30 ring-2 ring-white/80 transition hover:scale-[1.03] hover:bg-[#1ebe5d]"
+      className="fixed bottom-[max(1.25rem,calc(env(safe-area-inset-bottom)+0.75rem))] right-[max(1rem,calc(env(safe-area-inset-right)+0.75rem))] z-40 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-3 text-sm font-bold text-white shadow-xl shadow-[#25D366]/30 ring-2 ring-white/80 transition hover:scale-[1.03] hover:bg-[#1ebe5d]"
     >
       <MessageCircle className="size-5 fill-white/15" />
       <span className="hidden sm:inline">{cfg.whatsapp_label || DEFAULT_WHATSAPP_LABEL}</span>

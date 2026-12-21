@@ -223,8 +223,14 @@ export default function GovtSchemesPage() {
         <Stat label="In Progress / Applied" value={String(activeApps)} hint="Docs & bank filings" icon={<CheckCircle2 className="size-4" />} tone="teal" />
       </div>
 
-      <Notice tone="amber" title="Official Eligibility Notice" icon={<ShieldCheck className="mt-0.5 size-4 shrink-0 text-amber" />}>
-        Scheme ceilings, subsidy percentages, and state rules are sourced from official Government of India and State portals. Always confirm final eligibility and current circular terms on the linked official portal before submitting bank applications.
+      <Notice
+        tone="amber"
+        title="Non-Government Disclosure · Thryeve Pvt. Ltd. (Official Sources Linked)"
+        icon={<ShieldCheck className="mt-0.5 size-4 shrink-0 text-amber" />}
+      >
+        Thryeve OS is operated by <strong>Thryeve Pvt. Ltd.</strong> (a registered private company in India) and is{" "}
+        <strong>NOT an official government portal or agency</strong>. Scheme ceilings, subsidies, and guidelines are referenced from publicly available official Government of India and State portals. Tap{" "}
+        <strong>Official Portal</strong> on any card to verify terms and apply directly, or use WhatsApp for optional private requirement-review and filing assistance.
       </Notice>
 
       <Tabs

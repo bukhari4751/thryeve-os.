@@ -48,6 +48,8 @@ type ServiceRow = {
   estimated_timeline: string;
   starting_fee_inr: number | string | null;
   fee_note: string | null;
+  official_url?: string | null;
+  official_portal_name?: string | null;
   badge: string | null;
   is_active: boolean;
   sort_order: number;
@@ -91,6 +93,8 @@ export function AdminServicesManager() {
   const [timeline, setTimeline] = useState("3–5 working days");
   const [fee, setFee] = useState("");
   const [feeNote, setFeeNote] = useState("Govt fees at actuals · Transparent processing");
+  const [officialUrl, setOfficialUrl] = useState("");
+  const [officialPortalName, setOfficialPortalName] = useState("");
   const [badge, setBadge] = useState("");
   const [delivText, setDelivText] = useState("");
   const [docsText, setDocsText] = useState("");
@@ -116,6 +120,8 @@ export function AdminServicesManager() {
     setTimeline(svc?.estimated_timeline ?? "3–5 working days");
     setFee(svc?.starting_fee_inr != null ? String(svc.starting_fee_inr) : "");
     setFeeNote(svc?.fee_note ?? "Govt fees at actuals · Transparent processing");
+    setOfficialUrl(svc?.official_url ?? "https://");
+    setOfficialPortalName(svc?.official_portal_name ?? "");
     setBadge(svc?.badge ?? "");
     setDelivText((svc?.deliverables ?? []).join("\n"));
     setDocsText((svc?.required_documents ?? []).join("\n"));
@@ -137,6 +143,8 @@ export function AdminServicesManager() {
         estimated_timeline: timeline.trim() || "3–5 working days",
         starting_fee_inr: fee.trim() ? Number(fee.trim()) : null,
         fee_note: feeNote.trim() || null,
+        official_url: officialUrl.trim() && officialUrl.trim() !== "https://" ? officialUrl.trim() : null,
+        official_portal_name: officialPortalName.trim() || null,
         badge: badge.trim() || null,
         deliverables: delivText.split("\n").map((s) => s.trim()).filter(Boolean),
         required_documents: docsText.split("\n").map((s) => s.trim()).filter(Boolean),
@@ -331,6 +339,16 @@ export function AdminServicesManager() {
                 </div>
                 <p className="mt-2 font-display text-sm font-bold text-fg">{s.name}</p>
                 <p className="mt-1 text-xs text-muted">{s.short_description}</p>
+                {s.official_url && (
+                  <a
+                    href={s.official_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-semibold text-blue hover:underline"
+                  >
+                    <ExternalLink className="size-3" /> {s.official_portal_name || s.official_url}
+                  </a>
+                )}
               </div>
               <div className="flex flex-wrap gap-2 border-t border-line pt-2.5">
                 <Button size="sm" variant="secondary" onClick={() => openServiceModal(s)}>Edit</Button>
@@ -369,6 +387,10 @@ export function AdminServicesManager() {
             <Field label="Badge (Optional)"><Input value={badge} onChange={(e) => setBadge(e.target.value)} placeholder="Popular" /></Field>
           </div>
           <Field label="Fee Note"><Input value={feeNote} onChange={(e) => setFeeNote(e.target.value)} /></Field>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <Field label="Official Portal URL (Apply Directly)"><Input value={officialUrl} onChange={(e) => setOfficialUrl(e.target.value)} placeholder="https://www.gst.gov.in" /></Field>
+            <Field label="Official Portal Name"><Input value={officialPortalName} onChange={(e) => setOfficialPortalName(e.target.value)} placeholder="Official GST Portal (gst.gov.in)" /></Field>
+          </div>
           <Field label="Deliverables (one per line)"><Textarea rows={3} value={delivText} onChange={(e) => setDelivText(e.target.value)} /></Field>
           <Field label="Required Documents (one per line)"><Textarea rows={3} value={docsText} onChange={(e) => setDocsText(e.target.value)} /></Field>
           <div className="flex justify-end gap-2 pt-2">

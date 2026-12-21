@@ -8,6 +8,7 @@ import {
   Building2,
   CheckCircle2,
   Clock,
+  ExternalLink,
   FileCheck2,
   FileText,
   Landmark,
@@ -53,6 +54,8 @@ export type ServiceCatalogItem = {
   estimated_timeline: string;
   starting_fee_inr: number | string | null;
   fee_note: string | null;
+  official_url?: string | null;
+  official_portal_name?: string | null;
   badge: string | null;
   is_featured: boolean;
   sort_order: number;
@@ -336,7 +339,18 @@ export function ServiceProviderHub({
         </Notice>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <Notice
+        tone="amber"
+        title="Independent Private Service Provider · Thryeve Pvt. Ltd. (Not an Official Government Portal)"
+        icon={<ShieldCheck className="mt-0.5 size-4 shrink-0 text-amber" />}
+      >
+        Thryeve OS is operated by <strong>Thryeve Pvt. Ltd.</strong>, a registered private company in India, and is{" "}
+        <strong>not affiliated with any Government Ministry or Department</strong>. You may click{" "}
+        <strong>Official Website</strong> on any card below to apply directly on the official government portal, or tap{" "}
+        <strong>Apply Now / WhatsApp Apply</strong> for optional assisted filing — our customer support team connects via WhatsApp, collects your requirements and consent-based documents, confirms fees transparently, and files on your behalf.
+      </Notice>
+
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <Stat label="Services Provided" value={String(services.length)} hint="GST, PAN, MCA, Licenses" icon={<Briefcase className="size-4" />} tone="blue" />
         <Stat
           label="Company Registrations"
@@ -469,22 +483,35 @@ export function ServiceProviderHub({
                       {s.fee_note && <p className="text-[11px] italic text-muted">{s.fee_note}</p>}
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-2 border-t border-line pt-3">
-                      <Button
-                        size="sm"
-                        className="flex-1"
-                        onClick={() => openApplyModal(s)}
-                        icon={<BadgeCheck className="size-3.5" />}
-                      >
-                        Apply Now
-                      </Button>
-                      <button
-                        type="button"
-                        onClick={() => openApplyModal(s)}
-                        className="inline-flex items-center gap-1.5 rounded-xl bg-[#25D366] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#1ebe5d]"
-                      >
-                        <MessageCircle className="size-3.5" /> WhatsApp Apply
-                      </button>
+                    <div className="space-y-2 border-t border-line pt-3">
+                      <div className="grid grid-cols-2 gap-2">
+                        <Button
+                          size="sm"
+                          className="w-full"
+                          onClick={() => openApplyModal(s)}
+                          icon={<BadgeCheck className="size-3.5" />}
+                        >
+                          Apply Now
+                        </Button>
+                        <button
+                          type="button"
+                          onClick={() => openApplyModal(s)}
+                          className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#25D366] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#1ebe5d]"
+                        >
+                          <MessageCircle className="size-3.5 shrink-0" /> WhatsApp
+                        </button>
+                      </div>
+                      {s.official_url && (
+                        <a
+                          href={s.official_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-line bg-bg-soft px-3 py-1.5 text-xs font-semibold text-fg transition hover:border-blue hover:text-blue"
+                        >
+                          <ExternalLink className="size-3.5 shrink-0" />
+                          <span className="truncate">Official Website{s.official_portal_name ? ` · ${s.official_portal_name}` : ""}</span>
+                        </a>
+                      )}
                     </div>
                   </Card>
                 );
@@ -589,6 +616,22 @@ export function ServiceProviderHub({
                 Create Free Account
               </Link>
             </div>
+            {loginPromptService.official_url && (
+              <div className="border-t border-line pt-3 text-center">
+                <p className="mb-2 text-[11px] text-muted">
+                  Want to apply directly yourself without assisted support from Thryeve Pvt. Ltd.?
+                </p>
+                <a
+                  href={loginPromptService.official_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line bg-bg-soft px-3.5 py-2 text-xs font-semibold text-blue transition hover:border-blue"
+                >
+                  <ExternalLink className="size-3.5" />
+                  Visit {loginPromptService.official_portal_name || "Official Government Website"}
+                </a>
+              </div>
+            )}
           </div>
         )}
       </Modal>
@@ -603,11 +646,21 @@ export function ServiceProviderHub({
           <form onSubmit={(e) => handleSubmitApply(e, true)} className="space-y-4">
             <div className="rounded-xl border border-green/25 bg-green/8 p-3 text-xs">
               <p className="font-bold text-green flex items-center gap-1.5">
-                <Sparkles className="size-3.5" /> Fast Online Filing + Instant WhatsApp Support
+                <Sparkles className="size-3.5" /> Assisted Private Filing by Thryeve Pvt. Ltd. + WhatsApp Support
               </p>
-              <p className="mt-1 text-muted">
-                Submit your details to receive a tracking reference ID, and connect directly on WhatsApp with pre-filled details so our team can start processing immediately.
+              <p className="mt-1 leading-relaxed text-muted">
+                Thryeve Pvt. Ltd. is a registered private company (not a government body). Submit your request to receive a reference ID, and our WhatsApp customer support team will connect with you, understand your requirements &amp; required documents, confirm fees upfront, and file on your behalf.
               </p>
+              {selectedService.official_url && (
+                <a
+                  href={selectedService.official_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 inline-flex items-center gap-1 font-semibold text-blue underline"
+                >
+                  <ExternalLink className="size-3" /> Or apply directly on {selectedService.official_portal_name || "Official Portal"}
+                </a>
+              )}
             </div>
 
             <div className="grid gap-3 sm:grid-cols-2">

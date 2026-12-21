@@ -382,15 +382,15 @@ export function AppShell({ children }: { children: ReactNode }) {
   const mobileOpen = openedPath === pathname;
 
   return (
-    <div className="flex min-h-screen bg-bg">
-      <aside className="sticky top-0 hidden h-screen w-[264px] shrink-0 lg:block">
+    <div className="flex min-h-dvh bg-bg">
+      <aside className="sticky top-0 hidden h-dvh w-[264px] shrink-0 lg:block">
         <Sidebar />
       </aside>
 
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setOpenedPath(null)} />
-          <aside className="animate-fade-up absolute inset-y-0 left-0 w-[84%] max-w-[300px]">
+          <aside className="animate-fade-up absolute inset-y-0 left-0 h-dvh w-[84%] max-w-[300px]">
             <button className="absolute right-3 top-5 z-10 rounded-lg p-1.5 text-slate-300" onClick={() => setOpenedPath(null)} aria-label="Close menu">
               <X className="size-5" />
             </button>
@@ -401,8 +401,8 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       <div className="flex min-w-0 flex-1 flex-col">
         <OfflineBanner />
-        <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-line bg-surface/95 px-4 backdrop-blur-xl sm:px-6">
-          <button className="grid size-10 place-items-center rounded-xl border border-line bg-surface text-muted lg:hidden" onClick={() => setOpenedPath(pathname)} aria-label="Open menu">
+        <header className="sticky top-0 z-30 flex h-16 items-center gap-2 border-b border-line bg-surface/95 px-3 backdrop-blur-xl sm:gap-3 sm:px-6">
+          <button className="grid size-10 shrink-0 place-items-center rounded-xl border border-line bg-surface text-muted lg:hidden" onClick={() => setOpenedPath(pathname)} aria-label="Open menu">
             <Menu className="size-5" />
           </button>
           <BusinessSwitcher />
@@ -417,7 +417,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <NotificationsBell />
           <UserMenu />
         </header>
-        <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-7">{children}</main>
+        <main className="mx-auto w-full max-w-[1440px] flex-1 px-3.5 pb-[calc(5rem+env(safe-area-inset-bottom))] pt-5 sm:px-6 sm:py-6 lg:px-8 lg:py-7">{children}</main>
       </div>
       <FloatingWhatsAppWidget
         stage="workspace"

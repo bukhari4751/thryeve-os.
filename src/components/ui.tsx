@@ -201,15 +201,15 @@ export function Modal({ open, onClose, title, children, footer, size = "md" }: {
   const w = { sm: "max-w-md", md: "max-w-xl", lg: "max-w-3xl", xl: "max-w-5xl" }[size];
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-0 backdrop-blur-sm sm:items-center sm:p-4" onMouseDown={onClose}>
-      <div role="dialog" aria-modal className={cn("card animate-fade-up flex max-h-[92vh] w-full flex-col rounded-b-none p-0 sm:rounded-2xl", w)} onMouseDown={(e) => e.stopPropagation()}>
-        <div className="flex items-center justify-between border-b border-line px-5 py-4">
+      <div role="dialog" aria-modal className={cn("card animate-fade-up flex max-h-[92dvh] w-full flex-col rounded-b-none p-0 pb-[env(safe-area-inset-bottom)] sm:rounded-2xl sm:pb-0", w)} onMouseDown={(e) => e.stopPropagation()}>
+        <div className="flex items-center justify-between gap-2 border-b border-line px-4 py-3.5 sm:px-5 sm:py-4">
           <h2 className="font-display text-base font-semibold">{title}</h2>
-          <button onClick={onClose} className="rounded-lg p-1 text-muted hover:bg-surface-2 hover:text-fg" aria-label="Close">
+          <button onClick={onClose} className="shrink-0 rounded-lg p-1.5 text-muted hover:bg-surface-2 hover:text-fg" aria-label="Close">
             <X className="size-4" />
           </button>
         </div>
-        <div className="scrollbar-thin overflow-y-auto px-5 py-4">{children}</div>
-        {footer && <div className="flex justify-end gap-2 border-t border-line px-5 py-3">{footer}</div>}
+        <div className="scrollbar-thin overscroll-contain overflow-y-auto px-4 py-4 sm:px-5">{children}</div>
+        {footer && <div className="flex flex-wrap justify-end gap-2 border-t border-line px-4 py-3 sm:px-5">{footer}</div>}
       </div>
     </div>
   );

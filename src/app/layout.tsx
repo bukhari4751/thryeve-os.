@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Caveat, Inter, Plus_Jakarta_Sans, Noto_Sans_Devanagari } from "next/font/google";
 import { getPublicSupabaseEnv } from "@/lib/supabase/env";
 import "./globals.css";
@@ -23,6 +23,22 @@ export const metadata: Metadata = {
     shortcut: "/favicon.ico",
     apple: "/images/thryeve-mark.png",
   },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "Thryeve OS",
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#0d1839" },
+    { media: "(prefers-color-scheme: dark)", color: "#070b1a" },
+  ],
 };
 
 const themeScript = `try{var t=localStorage.getItem('thryeve-theme');if(t==='dark'){document.documentElement.dataset.theme='dark'}}catch(e){}`;
