@@ -90,13 +90,15 @@ export function LegalPageView({
           <AlertTriangle className="mt-0.5 size-5 shrink-0 text-amber" />
           <div className="space-y-1.5 text-xs leading-relaxed text-fg sm:text-sm">
             <p className="font-display font-bold text-fg">
-              Important Notice: Independent Private Company (Thryeve Pvt. Ltd.) — NOT a Government App or Website
+              Important Disclaimer: Thryeve OS (Thryeve Pvt. Ltd.) Does NOT Represent a Government Entity
             </p>
             <p className="text-muted">
-              Thryeve OS is owned and operated by <strong className="text-fg">Thryeve Pvt. Ltd.</strong>, a privately registered company in India, and is{" "}
-              <strong className="text-fg">not affiliated with, endorsed by, or an official portal of the Government of India or any State Government</strong>. We provide private business consulting and assisted filing services — when you request a service, our customer support team connects via{" "}
-              <strong className="text-fg">WhatsApp ({formattedPhone})</strong> to collect your requirements and consent-based documents before applying on your behalf. Direct{" "}
-              <strong className="text-fg">Official Website</strong> links to official government portals are also provided on every service and scheme card.
+              Thryeve OS is owned and operated by <strong className="text-fg">Thryeve Pvt. Ltd.</strong>, a privately registered company in India.{" "}
+              <strong className="text-fg">Thryeve OS does NOT represent a government entity</strong> and is not affiliated with, endorsed by, or an official portal of the Government of India or any State Government. We provide private business consulting and assisted filing services — when you request a service, our customer support team connects via{" "}
+              <strong className="text-fg">WhatsApp ({formattedPhone})</strong> to collect your requirements and consent-based documents before applying on your behalf.{" "}
+              <Link href="/sources" className="font-semibold text-blue underline">
+                View all verified official .gov.in source links →
+              </Link>
             </p>
           </div>
         </div>

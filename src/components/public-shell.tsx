@@ -294,6 +294,7 @@ export function PublicFooter({
             <li><Link href="/contact" className="hover:text-white">Contact &amp; Support</Link></li>
             <li><Link href="/privacy" className="hover:text-white">Privacy Policy</Link></li>
             <li><Link href="/terms" className="hover:text-white">Terms of Service</Link></li>
+            <li><Link href="/sources" className="font-medium text-amber-300 hover:text-white">Official Govt Sources (.gov.in)</Link></li>
             <li><a href={`tel:+${phoneDigits}`} className="font-medium text-teal-300 hover:text-white">{formattedPhone}</a></li>
             <li><a href={`mailto:${email}`} className="text-slate-200 hover:text-white">{email}</a></li>
           </ul>
@@ -305,7 +306,8 @@ export function PublicFooter({
         <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-2 px-4 pb-[calc(4.75rem+env(safe-area-inset-bottom))] pt-3.5 text-center text-[11px] text-slate-400 sm:flex-row sm:px-6 sm:pb-4 sm:text-left lg:px-8">
           <p className="max-w-3xl leading-relaxed">
             © {new Date().getFullYear()} {osBrand} · Operated by <strong className="text-slate-200">Thryeve Pvt. Ltd.</strong> (Registered Private Company, India).{" "}
-            <strong className="text-amber-300">Not an official government website or app.</strong> Assisted business registration services are provided privately with user consent; official government portal links are displayed on every service &amp; scheme card.
+            <strong className="text-amber-300">Thryeve OS does NOT represent a government entity.</strong> Assisted business registration services are provided privately with user consent;{" "}
+            <Link href="/sources" className="text-amber-200 underline hover:text-white">view all official .gov.in source links</Link>.
           </p>
           <div className="flex shrink-0 items-center gap-4">
             <Link href="/privacy" className="hover:text-white">Privacy</Link>

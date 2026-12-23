@@ -341,13 +341,14 @@ export function ServiceProviderHub({
 
       <Notice
         tone="amber"
-        title="Independent Private Service Provider · Thryeve Pvt. Ltd. (Not an Official Government Portal)"
+        title="Disclaimer: Thryeve OS (Thryeve Pvt. Ltd.) Does NOT Represent a Government Entity"
         icon={<ShieldCheck className="mt-0.5 size-4 shrink-0 text-amber" />}
       >
-        Thryeve OS is operated by <strong>Thryeve Pvt. Ltd.</strong>, a registered private company in India, and is{" "}
-        <strong>not affiliated with any Government Ministry or Department</strong>. You may click{" "}
-        <strong>Official Website</strong> on any card below to apply directly on the official government portal, or tap{" "}
-        <strong>Apply Now / WhatsApp Apply</strong> for optional assisted filing — our customer support team connects via WhatsApp, collects your requirements and consent-based documents, confirms fees transparently, and files on your behalf.
+        Thryeve OS is operated by <strong>Thryeve Pvt. Ltd.</strong>, a registered private company in India, and{" "}
+        <strong>does NOT represent a government entity</strong> or any government ministry/department. Tap{" "}
+        <strong>Official Website</strong> on any card below to apply directly on the official government portal (or{" "}
+        <Link href="/sources" className="font-semibold text-blue underline">view all verified .gov.in source links</Link>), or tap{" "}
+        <strong>Apply Now / WhatsApp</strong> for optional assisted filing — our customer support team connects via WhatsApp, collects your requirements and consent-based documents, confirms fees transparently, and files on your behalf.
       </Notice>
 
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
